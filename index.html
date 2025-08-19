@@ -1,0 +1,1453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SuiteQL Hub</title>
+    
+    <!-- Apple System Fonts -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+    </style>
+    
+    <!-- Marked.js for Markdown parsing -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/5.1.1/marked.min.js"></script>
+    
+    <style>
+        :root {
+            /* Apple Design System Colors */
+            --color-primary: #007AFF;
+            --color-primary-hover: #0056CC;
+            --color-secondary: #5856D6;
+            --color-success: #34C759;
+            --color-warning: #FF9500;
+            --color-danger: #FF3B30;
+            
+            /* Neutral Colors */
+            --color-gray-50: #F9FAFB;
+            --color-gray-100: #F3F4F6;
+            --color-gray-200: #E5E7EB;
+            --color-gray-300: #D1D5DB;
+            --color-gray-400: #9CA3AF;
+            --color-gray-500: #6B7280;
+            --color-gray-600: #4B5563;
+            --color-gray-700: #374151;
+            --color-gray-800: #1F2937;
+            --color-gray-900: #111827;
+            
+            /* Background */
+            --bg-primary: #FFFFFF;
+            --bg-secondary: #F9FAFB;
+            --bg-tertiary: #F3F4F6;
+            
+            /* Text */
+            --text-primary: #1D1D1F;
+            --text-secondary: #6E6E73;
+            --text-tertiary: #86868B;
+            
+            /* Materials */
+            --material-glass: rgba(255, 255, 255, 0.8);
+            --material-glass-border: rgba(255, 255, 255, 0.2);
+            --material-frosted: rgba(255, 255, 255, 0.7);
+            
+            /* Shadows */
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
+            --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.07);
+            --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
+            --shadow-xl: 0 20px 25px rgba(0, 0, 0, 0.15);
+            
+            /* Border Radius */
+            --radius-xs: 4px;
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --radius-xl: 20px;
+            --radius-2xl: 24px;
+            --radius-3xl: 32px;
+            
+            /* Spacing */
+            --space-1: 4px;
+            --space-2: 8px;
+            --space-3: 12px;
+            --space-4: 16px;
+            --space-5: 20px;
+            --space-6: 24px;
+            --space-8: 32px;
+            --space-10: 40px;
+            --space-12: 48px;
+            --space-16: 64px;
+            --space-20: 80px;
+            --space-24: 96px;
+            
+            /* Animation */
+            --transition-fast: 0.15s ease;
+            --transition-base: 0.2s ease;
+            --transition-slow: 0.3s ease;
+            --spring: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        /* CSS Reset */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        html {
+            font-size: 16px;
+            line-height: 1.5;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', system-ui, sans-serif;
+            background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+            color: var(--text-primary);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            overflow-x: hidden;
+        }
+        
+        /* Background Elements */
+        .bg-decoration {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden;
+        }
+        
+        .bg-decoration::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 80%;
+            height: 80%;
+            background: radial-gradient(circle, rgba(0, 122, 255, 0.03) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 20s ease-in-out infinite;
+        }
+        
+        .bg-decoration::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -10%;
+            width: 60%;
+            height: 60%;
+            background: radial-gradient(circle, rgba(88, 86, 214, 0.02) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 25s ease-in-out infinite reverse;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(30px, -30px) rotate(120deg); }
+            66% { transform: translate(-20px, 20px) rotate(240deg); }
+        }
+        
+        /* Header */
+        .header {
+            position: relative;
+            padding: var(--space-16) 0 var(--space-24);
+            text-align: center;
+        }
+        
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--space-6);
+        }
+        
+        .header-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-2);
+            background: var(--material-glass);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--material-glass-border);
+            padding: var(--space-2) var(--space-4);
+            border-radius: var(--radius-3xl);
+            margin-bottom: var(--space-6);
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--color-primary);
+            box-shadow: var(--shadow-sm);
+            animation: slideDown 0.8s var(--spring);
+        }
+        
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .header-title {
+            font-size: clamp(2.5rem, 8vw, 4rem);
+            font-weight: 700;
+            letter-spacing: -0.025em;
+            margin-bottom: var(--space-4);
+            background: linear-gradient(135deg, var(--text-primary) 0%, var(--color-primary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: slideDown 0.8s var(--spring) 0.1s both;
+        }
+        
+        .header-subtitle {
+            font-size: 1.25rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            margin-bottom: var(--space-8);
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            animation: slideDown 0.8s var(--spring) 0.2s both;
+        }
+        
+        /* Search */
+        .search-section {
+            margin-bottom: var(--space-16);
+            animation: slideDown 0.8s var(--spring) 0.3s both;
+        }
+        
+        .search-container {
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        .search-wrapper {
+            position: relative;
+            background: var(--material-glass);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--material-glass-border);
+            border-radius: var(--radius-2xl);
+            box-shadow: var(--shadow-lg);
+            transition: all var(--transition-slow);
+            overflow: hidden;
+        }
+        
+        .search-wrapper::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(0, 122, 255, 0.1) 0%, rgba(88, 86, 214, 0.1) 100%);
+            opacity: 0;
+            transition: opacity var(--transition-slow);
+        }
+        
+        .search-wrapper:focus-within::before {
+            opacity: 1;
+        }
+        
+        .search-wrapper:focus-within {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-xl);
+            border-color: var(--color-primary);
+        }
+        
+        .search-input {
+            width: 100%;
+            padding: var(--space-4) var(--space-6) var(--space-4) var(--space-12);
+            background: transparent;
+            border: none;
+            outline: none;
+            font-size: 1.1rem;
+            font-weight: 400;
+            color: var(--text-primary);
+            position: relative;
+            z-index: 2;
+        }
+        
+        .search-input::placeholder {
+            color: var(--text-tertiary);
+        }
+        
+        .search-icon {
+            position: absolute;
+            left: var(--space-4);
+            top: 50%;
+            transform: translateY(-50%);
+            width: 20px;
+            height: 20px;
+            color: var(--text-tertiary);
+            z-index: 2;
+            transition: color var(--transition-base);
+        }
+        
+        .search-wrapper:focus-within .search-icon {
+            color: var(--color-primary);
+        }
+        
+        .search-clear {
+            position: absolute;
+            right: var(--space-4);
+            top: 50%;
+            transform: translateY(-50%);
+            width: 32px;
+            height: 32px;
+            background: var(--color-gray-200);
+            border: none;
+            border-radius: 50%;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all var(--transition-base);
+            z-index: 2;
+        }
+        
+        .search-clear:hover {
+            background: var(--color-gray-300);
+            transform: translateY(-50%) scale(1.05);
+        }
+        
+        /* Main Content */
+        .main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--space-6);
+            display: grid;
+            grid-template-columns: 1fr 320px;
+            gap: var(--space-8);
+            align-items: start;
+        }
+        
+        /* Posts Section */
+        .posts-section {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-6);
+        }
+        
+        .search-results {
+            background: var(--material-frosted);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--color-gray-200);
+            border-radius: var(--radius-lg);
+            padding: var(--space-4);
+            margin-bottom: var(--space-4);
+            color: var(--text-secondary);
+            font-weight: 500;
+            display: none;
+            animation: slideDown 0.4s var(--spring);
+        }
+        
+        /* Post Cards */
+        .post-card {
+            background: var(--material-glass);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--material-glass-border);
+            border-radius: var(--radius-2xl);
+            padding: var(--space-8);
+            box-shadow: var(--shadow-md);
+            transition: all var(--transition-slow);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 0.6s var(--spring) both;
+        }
+        
+        .post-card:nth-child(1) { animation-delay: 0.1s; }
+        .post-card:nth-child(2) { animation-delay: 0.2s; }
+        .post-card:nth-child(3) { animation-delay: 0.3s; }
+        .post-card:nth-child(4) { animation-delay: 0.4s; }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .post-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
+            opacity: 0;
+            transition: opacity var(--transition-base);
+        }
+        
+        .post-card:hover::before {
+            opacity: 1;
+        }
+        
+        .post-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-xl);
+            border-color: var(--color-primary);
+        }
+        
+        .post-header {
+            margin-bottom: var(--space-6);
+        }
+        
+        .post-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            line-height: 1.3;
+            margin-bottom: var(--space-4);
+            color: var(--text-primary);
+            transition: color var(--transition-base);
+        }
+        
+        .post-card:hover .post-title {
+            color: var(--color-primary);
+        }
+        
+        .post-meta {
+            display: flex;
+            align-items: center;
+            gap: var(--space-4);
+            flex-wrap: wrap;
+        }
+        
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: var(--space-2);
+            font-size: 0.875rem;
+            color: var(--text-tertiary);
+            font-weight: 500;
+        }
+        
+        .meta-icon {
+            width: 16px;
+            height: 16px;
+            opacity: 0.7;
+        }
+        
+        .complexity-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-1);
+            padding: var(--space-1) var(--space-3);
+            border-radius: var(--radius-3xl);
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        
+        .complexity-beginner {
+            background: rgba(52, 199, 89, 0.1);
+            color: var(--color-success);
+        }
+        
+        .complexity-intermediate {
+            background: rgba(255, 149, 0, 0.1);
+            color: var(--color-warning);
+        }
+        
+        .complexity-advanced {
+            background: rgba(255, 59, 48, 0.1);
+            color: var(--color-danger);
+        }
+        
+        .post-excerpt p {
+            font-size: 1.125rem;
+            line-height: 1.6;
+            color: var(--text-secondary);
+            margin-bottom: var(--space-6);
+        }
+        
+        .post-content {
+            margin-top: var(--space-6);
+            padding-top: var(--space-6);
+            border-top: 1px solid var(--color-gray-200);
+            display: none;
+        }
+        
+        .post-content.expanded {
+            display: block;
+            animation: expandContent 0.4s var(--spring);
+        }
+        
+        @keyframes expandContent {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-2);
+            padding: var(--space-3) var(--space-6);
+            background: var(--color-primary);
+            color: white;
+            border: none;
+            border-radius: var(--radius-2xl);
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition-base);
+            box-shadow: var(--shadow-sm);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.6s ease;
+        }
+        
+        .btn:hover::before {
+            left: 100%;
+        }
+        
+        .btn:hover {
+            background: var(--color-primary-hover);
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .btn:active {
+            transform: translateY(0);
+        }
+        
+        .btn-secondary {
+            background: var(--material-glass);
+            color: var(--text-primary);
+            border: 1px solid var(--color-gray-200);
+        }
+        
+        .btn-secondary:hover {
+            background: var(--material-frosted);
+            border-color: var(--color-gray-300);
+        }
+        
+        /* Sidebar */
+        .sidebar {
+            position: sticky;
+            top: var(--space-6);
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-6);
+        }
+        
+        .sidebar-card {
+            background: var(--material-glass);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--material-glass-border);
+            border-radius: var(--radius-2xl);
+            padding: var(--space-6);
+            box-shadow: var(--shadow-md);
+            transition: all var(--transition-slow);
+            animation: fadeInRight 0.6s var(--spring) both;
+        }
+        
+        .sidebar-card:nth-child(1) { animation-delay: 0.2s; }
+        .sidebar-card:nth-child(2) { animation-delay: 0.3s; }
+        .sidebar-card:nth-child(3) { animation-delay: 0.4s; }
+        .sidebar-card:nth-child(4) { animation-delay: 0.5s; }
+        
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .sidebar-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-xl);
+        }
+        
+        .sidebar-title {
+            display: flex;
+            align-items: center;
+            gap: var(--space-3);
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: var(--space-5);
+        }
+        
+        .sidebar-icon {
+            width: 20px;
+            height: 20px;
+            color: var(--color-primary);
+        }
+        
+        /* Tags */
+        .tag-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+            gap: var(--space-2);
+        }
+        
+        .tag {
+            background: var(--material-frosted);
+            border: 1px solid var(--color-gray-200);
+            color: var(--text-primary);
+            padding: var(--space-2) var(--space-3);
+            border-radius: var(--radius-xl);
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-align: center;
+            cursor: pointer;
+            transition: all var(--transition-base);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .tag::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--color-primary);
+            opacity: 0;
+            transition: opacity var(--transition-base);
+        }
+        
+        .tag:hover::before {
+            opacity: 0.1;
+        }
+        
+        .tag:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--color-primary);
+            color: var(--color-primary);
+        }
+        
+        /* Quick Reference */
+        .quick-ref {
+            background: linear-gradient(135deg, rgba(0, 122, 255, 0.05), rgba(88, 86, 214, 0.05));
+            border: 1px solid rgba(0, 122, 255, 0.1);
+            border-radius: var(--radius-lg);
+            padding: var(--space-4);
+        }
+        
+        .quick-ref h4 {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--color-primary);
+            margin-bottom: var(--space-3);
+        }
+        
+        .quick-ref code {
+            display: block;
+            background: rgba(0, 0, 0, 0.05);
+            color: var(--text-primary);
+            padding: var(--space-2) var(--space-3);
+            border-radius: var(--radius-sm);
+            font-family: 'SF Mono', Monaco, 'Cascadia Code', 'Roboto Mono', Consolas, 'Courier New', monospace;
+            font-size: 0.8rem;
+            margin: var(--space-1) 0;
+        }
+        
+        /* Recent Posts */
+        .recent-list {
+            list-style: none;
+        }
+        
+        .recent-item {
+            padding: var(--space-3) 0;
+            border-bottom: 1px solid var(--color-gray-200);
+            cursor: pointer;
+            transition: all var(--transition-base);
+            color: var(--text-secondary);
+            font-weight: 500;
+            position: relative;
+            padding-left: var(--space-4);
+        }
+        
+        .recent-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            width: 3px;
+            height: 0;
+            background: var(--color-primary);
+            border-radius: 2px;
+            transition: all var(--transition-base);
+            transform: translateY(-50%);
+        }
+        
+        .recent-item:hover::before {
+            height: 50%;
+        }
+        
+        .recent-item:last-child {
+            border-bottom: none;
+        }
+        
+        .recent-item:hover {
+            color: var(--color-primary);
+            padding-left: var(--space-5);
+        }
+        
+        /* Floating Action Button */
+        .fab {
+            position: fixed;
+            bottom: var(--space-8);
+            right: var(--space-8);
+            width: 56px;
+            height: 56px;
+            background: var(--material-glass);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--material-glass-border);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: var(--shadow-lg);
+            transition: all var(--transition-slow);
+            z-index: 1000;
+        }
+        
+        .fab:hover {
+            transform: translateY(-4px) scale(1.05);
+            box-shadow: var(--shadow-xl);
+            background: var(--color-primary);
+            color: white;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .main {
+                grid-template-columns: 1fr;
+                gap: var(--space-12);
+            }
+            
+            .sidebar {
+                position: static;
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+                gap: var(--space-6);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-container,
+            .main {
+                padding: 0 var(--space-4);
+            }
+            
+            .post-card {
+                padding: var(--space-6);
+            }
+            
+            .sidebar-card {
+                padding: var(--space-4);
+            }
+            
+            .fab {
+                bottom: var(--space-6);
+                right: var(--space-6);
+                width: 48px;
+                height: 48px;
+            }
+        }
+        
+        /* Markdown Content Styling */
+        .post-content h1,
+        .post-content h2,
+        .post-content h3 {
+            color: var(--text-primary);
+            font-weight: 600;
+            line-height: 1.3;
+            margin: var(--space-8) 0 var(--space-4) 0;
+        }
+        
+        .post-content h1 {
+            font-size: 1.875rem;
+            border-bottom: 2px solid var(--color-primary);
+            padding-bottom: var(--space-2);
+        }
+        
+        .post-content h2 {
+            font-size: 1.5rem;
+            color: var(--color-primary);
+        }
+        
+        .post-content p {
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-bottom: var(--space-4);
+        }
+        
+        .post-content ul,
+        .post-content ol {
+            margin: var(--space-3) 0 var(--space-4) var(--space-6);
+            color: var(--text-secondary);
+        }
+        
+        .post-content code {
+            background: rgba(0, 122, 255, 0.1);
+            color: var(--color-primary);
+            padding: var(--space-1) var(--space-2);
+            border-radius: var(--radius-xs);
+            font-family: 'SF Mono', Monaco, 'Cascadia Code', monospace;
+            font-size: 0.9em;
+        }
+        
+        .post-content pre {
+            background: var(--color-gray-50);
+            border: 1px solid var(--color-gray-200);
+            border-left: 4px solid var(--color-primary);
+            border-radius: var(--radius-lg);
+            padding: var(--space-4);
+            margin: var(--space-4) 0;
+            overflow-x: auto;
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .post-content pre code {
+            background: none;
+            color: var(--text-primary);
+            padding: 0;
+        }
+        
+        .post-content blockquote {
+            background: rgba(0, 122, 255, 0.05);
+            border-left: 4px solid var(--color-primary);
+            padding: var(--space-4);
+            margin: var(--space-4) 0;
+            border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+            font-style: italic;
+            color: var(--text-secondary);
+        }
+        
+        .post-content table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: var(--space-4) 0;
+            background: var(--bg-primary);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .post-content th,
+        .post-content td {
+            padding: var(--space-3);
+            text-align: left;
+            border-bottom: 1px solid var(--color-gray-200);
+        }
+        
+        .post-content th {
+            background: var(--color-gray-50);
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        
+        .post-content tr:hover {
+            background: var(--color-gray-50);
+        }
+        
+        /* Utilities */
+        .loading-state,
+        .no-results {
+            text-align: center;
+            padding: var(--space-20);
+            color: var(--text-tertiary);
+        }
+        
+        .loading-state h3,
+        .no-results h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: var(--space-2);
+        }
+        
+        .highlight {
+            background: linear-gradient(135deg, var(--color-warning), var(--color-danger));
+            color: white;
+            padding: 0.1rem 0.3rem;
+            border-radius: var(--radius-xs);
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-decoration"></div>
+    
+    <header class="header">
+        <div class="header-container">
+            <div class="header-badge">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M4,6H20V8H4V6M4,11H20V13H4V11M4,16H20V18H4V16Z"/>
+                </svg>
+                SuiteQL Query Hub
+            </div>
+            <h1 class="header-title">Master NetSuite Queries</h1>
+            <p class="header-subtitle">
+                Discover powerful SuiteQL techniques, optimization strategies, and real-world examples
+            </p>
+            
+            <div class="search-section">
+                <div class="search-container">
+                    <div class="search-wrapper">
+                        <svg class="search-icon" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M21.71,20.29,18,16.61A9,9,0,1,0,16.61,18l3.68,3.68a1,1,0,1,0,1.42-1.42ZM11,18a7,7,0,1,1,7-7A7,7,0,0,1,11,18Z"/>
+                        </svg>
+                        <input 
+                            type="text" 
+                            class="search-input" 
+                            id="searchInput" 
+                            placeholder="Search queries, functions, techniques..."
+                            autocomplete="off"
+                        >
+                        <button class="search-clear" id="searchClear">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M19,6.41L17.59,5L12,10.59L6.41,5L5,6.41L10.59,12L5,17.59L6.41,19L12,13.41L17.59,19L19,17.59L13.41,12L19,6.41Z"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="main">
+        <section class="posts-section">
+            <div class="search-results" id="searchResults">
+                <span id="searchResultsText"></span>
+            </div>
+            
+            <div id="postsContainer">
+                <!-- Posts will be loaded here -->
+            </div>
+            
+            <div class="no-results" id="noResults" style="display: none;">
+                <h3>No queries found</h3>
+                <p>Try different search terms or browse our categories</p>
+            </div>
+        </section>
+        
+        <aside class="sidebar">
+            <div class="sidebar-card">
+                <h3 class="sidebar-title">
+                    <svg class="sidebar-icon" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M4,6H20V8H4V6M4,11H20V13H4V11M4,16H20V18H4V16Z"/>
+                    </svg>
+                    Categories
+                </h3>
+                <div class="tag-grid">
+                    <button class="tag" data-category="basic">SELECT</button>
+                    <button class="tag" data-category="joins">JOIN</button>
+                    <button class="tag" data-category="aggregation">GROUP</button>
+                    <button class="tag" data-category="advanced">SUBQUERY</button>
+                    <button class="tag" data-category="functions">FUNC</button>
+                    <button class="tag" data-category="optimization">PERF</button>
+                    <button class="tag" data-category="reporting">REPORT</button>
+                    <button class="tag" data-category="analytics">ANALYZE</button>
+                </div>
+            </div>
+            
+            <div class="sidebar-card">
+                <h3 class="sidebar-title">
+                    <svg class="sidebar-icon" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12,2A10,10,0,1,0,22,12,10,10,0,0,0,12,2Zm1,15H11V16h2Zm0-4H11V7h2Z"/>
+                    </svg>
+                    Quick Reference
+                </h3>
+                <div class="quick-ref">
+                    <h4>Essential SuiteQL Functions</h4>
+                    <code>BUILTIN.DF(date_field)</code>
+                    <code>TO_CHAR(date, 'YYYY-MM')</code>
+                    <code>NVL(field, default_value)</code>
+                    <code>CASE WHEN condition THEN result END</code>
+                    <code>ROW_NUMBER() OVER (ORDER BY field)</code>
+                </div>
+            </div>
+            
+            <div class="sidebar-card">
+                <h3 class="sidebar-title">
+                    <svg class="sidebar-icon" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M13,9H18.5L13,3.5V9M6,2H14L20,8V20A2,2 0 0,1 18,20H6C4.89,20 4,19.1 4,18V4C4,2.89 4.89,2 6,2M6,20H18V12L14,16L12,14L6,20Z"/>
+                    </svg>
+                    Recent Queries
+                </h3>
+                <ul class="recent-list" id="recentList">
+                    <!-- Populated dynamically -->
+                </ul>
+            </div>
+            
+            <div class="sidebar-card">
+                <h3 class="sidebar-title">
+                    <svg class="sidebar-icon" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M11,9H13V7H11M12,20C7.59,20 4,16.41 4,12C4,7.59 7.59,4 12,4C16.41,4 20,7.59 20,12C20,16.41 16.41,20 12,20M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M11,17H13V11H11V17Z"/>
+                    </svg>
+                    About
+                </h3>
+                <p>SuiteQL is NetSuite's powerful SQL-like query language. Master complex data operations, optimize performance, and build sophisticated reports with our expert guides.</p>
+            </div>
+        </aside>
+    </main>
+
+    <button class="fab" onclick="scrollToTop()" title="Back to top">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M7.41,15.41L12,10.83l4.59,4.58L18,14l-6-6-6,6Z"/>
+        </svg>
+    </button>
+
+    <script>
+        // App State
+        let blogPosts = [];
+        let currentSearchTerm = '';
+        let filteredPosts = [];
+
+        // Parse frontmatter
+        function parseFrontmatter(content) {
+            const frontmatterRegex = /^---\s*\n([\s\S]*?)\n---\s*\n([\s\S]*)$/;
+            const match = content.match(frontmatterRegex);
+            
+            if (!match) {
+                return { frontmatter: {}, content: content };
+            }
+            
+            const frontmatterText = match[1];
+            const markdownContent = match[2];
+            const frontmatter = {};
+            
+            frontmatterText.split('\n').forEach(line => {
+                const colonIndex = line.indexOf(':');
+                if (colonIndex > 0) {
+                    const key = line.substring(0, colonIndex).trim();
+                    let value = line.substring(colonIndex + 1).trim();
+                    
+                    if ((value.startsWith('"') && value.endsWith('"')) || 
+                        (value.startsWith("'") && value.endsWith("'"))) {
+                        value = value.slice(1, -1);
+                    }
+                    
+                    if (value.startsWith('[') && value.endsWith(']')) {
+                        value = value.slice(1, -1).split(',').map(item => 
+                            item.trim().replace(/['"]/g, '')
+                        );
+                    }
+                    
+                    frontmatter[key] = value;
+                }
+            });
+            
+            return { frontmatter, content: markdownContent };
+        }
+
+        // Load posts
+        async function loadPosts() {
+            const postFiles = [
+                '2025-08-20-advanced-suiteql-joins.md',
+                '2025-08-18-suiteql-performance-optimization.md',
+                '2025-08-16-suiteql-analytics-functions.md',
+                '2025-08-14-complex-suiteql-queries.md'
+            ];
+            
+            const loadedPosts = [];
+            
+            for (const filename of postFiles) {
+                try {
+                    const possiblePaths = [
+                        `/posts/${filename}`,
+                        `posts/${filename}`,
+                        `./${filename}`,
+                        filename
+                    ];
+                    
+                    let fileContent = null;
+                    
+                    for (const path of possiblePaths) {
+                        try {
+                            fileContent = await window.fs.readFile(path, { encoding: 'utf8' });
+                            break;
+                        } catch (e) {
+                            continue;
+                        }
+                    }
+                    
+                    if (!fileContent) throw new Error('File not found');
+                    
+                    const { frontmatter, content } = parseFrontmatter(fileContent);
+                    
+                    loadedPosts.push({
+                        filename,
+                        title: frontmatter.title || 'Untitled',
+                        date: frontmatter.date || new Date().toISOString().split('T')[0],
+                        author: frontmatter.author || 'Anonymous',
+                        categories: frontmatter.categories || [],
+                        complexity: frontmatter.complexity || 'intermediate',
+                        excerpt: frontmatter.excerpt || content.substring(0, 200) + '...',
+                        content
+                    });
+                    
+                } catch (error) {
+                    console.warn(`Failed to load ${filename}`);
+                }
+            }
+            
+            // Sample posts if none loaded
+            if (loadedPosts.length === 0) {
+                loadedPosts.push(
+                    {
+                        filename: 'sample-1.md',
+                        title: 'Advanced SuiteQL Joins: Master Complex Relationships',
+                        date: '2025-08-20',
+                        author: 'Sarah Chen',
+                        categories: ['joins', 'advanced'],
+                        complexity: 'advanced',
+                        excerpt: 'Deep dive into SuiteQL join techniques with real-world examples. Learn INNER, LEFT, and self-joins.',
+                        content: `# Advanced SuiteQL Joins
+
+Master complex data relationships with these advanced join techniques.
+
+## INNER JOIN Example
+\`\`\`sql
+SELECT 
+    t.tranid,
+    c.companyname,
+    t.total
+FROM 
+    transaction t
+INNER JOIN 
+    customer c ON t.entity = c.id
+WHERE 
+    t.type = 'SalesOrd'
+\`\`\`
+
+Perfect for getting only matching records between tables.`
+                    },
+                    {
+                        filename: 'sample-2.md',
+                        title: 'SuiteQL Performance Optimization Guide',
+                        date: '2025-08-18',
+                        author: 'Michael Rodriguez',
+                        categories: ['optimization', 'performance'],
+                        complexity: 'intermediate',
+                        excerpt: 'Learn proven techniques to speed up your SuiteQL queries and improve application performance.',
+                        content: `# SuiteQL Performance Optimization
+
+Optimize your queries for maximum performance.
+
+## Use Indexed Fields
+\`\`\`sql
+-- Good: Using indexed primary key
+SELECT * FROM transaction WHERE id = 12345
+
+-- Better: Range on indexed date field  
+SELECT * FROM transaction 
+WHERE trandate >= '2025-01-01'
+\`\`\`
+
+Always filter on indexed columns when possible.`
+                    },
+                    {
+                        filename: 'sample-3.md',
+                        title: 'Window Functions in SuiteQL for Advanced Analytics',
+                        date: '2025-08-16',
+                        author: 'Jennifer Liu',
+                        categories: ['analytics', 'functions'],
+                        complexity: 'advanced',
+                        excerpt: 'Unlock powerful analytics with SuiteQL window functions, rankings, and running calculations.',
+                        content: `# SuiteQL Window Functions
+
+Advanced analytics made easy with window functions.
+
+## ROW_NUMBER Example
+\`\`\`sql
+SELECT 
+    tranid,
+    total,
+    ROW_NUMBER() OVER (
+        PARTITION BY entity 
+        ORDER BY trandate DESC
+    ) as row_num
+FROM transaction
+\`\`\`
+
+Perfect for ranking and sequential numbering.`
+                    }
+                );
+            }
+            
+            loadedPosts.sort((a, b) => new Date(b.date) - new Date(a.date));
+            blogPosts = loadedPosts;
+            filteredPosts = [...blogPosts];
+            
+            return blogPosts;
+        }
+
+        // Search functionality
+        function initializeSearch() {
+            const searchInput = document.getElementById('searchInput');
+            const searchClear = document.getElementById('searchClear');
+            
+            searchInput.addEventListener('input', (e) => {
+                currentSearchTerm = e.target.value.trim();
+                
+                if (currentSearchTerm) {
+                    searchClear.style.display = 'flex';
+                    performSearch(currentSearchTerm);
+                    showSearchResults();
+                } else {
+                    searchClear.style.display = 'none';
+                    filteredPosts = [...blogPosts];
+                    hideSearchResults();
+                    renderPosts();
+                }
+            });
+            
+            searchClear.addEventListener('click', () => {
+                searchInput.value = '';
+                currentSearchTerm = '';
+                searchClear.style.display = 'none';
+                filteredPosts = [...blogPosts];
+                hideSearchResults();
+                renderPosts();
+                searchInput.focus();
+            });
+        }
+
+        function performSearch(term) {
+            const searchTermLower = term.toLowerCase();
+            
+            filteredPosts = blogPosts.filter(post => {
+                return post.title.toLowerCase().includes(searchTermLower) ||
+                       post.excerpt.toLowerCase().includes(searchTermLower) ||
+                       post.content.toLowerCase().includes(searchTermLower) ||
+                       post.author.toLowerCase().includes(searchTermLower) ||
+                       post.categories.some(cat => cat.toLowerCase().includes(searchTermLower));
+            });
+            
+            renderPosts();
+        }
+
+        function showSearchResults() {
+            const banner = document.getElementById('searchResults');
+            const text = document.getElementById('searchResultsText');
+            const count = filteredPosts.length;
+            
+            text.textContent = count === 1 
+                ? `Found 1 query for "${currentSearchTerm}"`
+                : `Found ${count} queries for "${currentSearchTerm}"`;
+            
+            banner.style.display = 'block';
+        }
+
+        function hideSearchResults() {
+            document.getElementById('searchResults').style.display = 'none';
+        }
+
+        function highlightText(text, term) {
+            if (!term) return text;
+            const regex = new RegExp(`(${term})`, 'gi');
+            return text.replace(regex, '<span class="highlight">$1</span>');
+        }
+
+        function renderPosts() {
+            const container = document.getElementById('postsContainer');
+            const noResults = document.getElementById('noResults');
+            
+            if (filteredPosts.length === 0) {
+                container.innerHTML = '';
+                noResults.style.display = 'block';
+                return;
+            }
+            
+            noResults.style.display = 'none';
+            container.innerHTML = '';
+            
+            filteredPosts.forEach((post, index) => {
+                const originalIndex = blogPosts.indexOf(post);
+                const article = document.createElement('article');
+                article.className = 'post-card';
+                article.onclick = () => togglePost(originalIndex);
+                
+                const highlightedTitle = highlightText(post.title, currentSearchTerm);
+                const highlightedExcerpt = highlightText(post.excerpt, currentSearchTerm);
+                const highlightedAuthor = highlightText(post.author, currentSearchTerm);
+                
+                article.innerHTML = `
+                    <div class="post-header">
+                        <h2 class="post-title">${highlightedTitle}</h2>
+                        <div class="post-meta">
+                            <div class="meta-item">
+                                <svg class="meta-icon" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M19,3H5A2,2,0,0,0,3,5V19a2,2,0,0,0,2,2H19a2,2,0,0,0,2-2V5A2,2,0,0,0,19,3Zm0,16H5V8H19ZM7,10h5v2H7Zm0,4h9v2H7Zm0,4h5v2H7Z"/>
+                                </svg>
+                                ${formatDate(post.date)}
+                            </div>
+                            <div class="meta-item">
+                                <svg class="meta-icon" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M12,4A4,4 0 0,1 16,8A4,4 0 0,1 12,12A4,4 0 0,1 8,8A4,4 0 0,1 12,4M12,14C16.42,14 20,15.79 20,18V20H4V18C4,15.79 7.58,14 12,14Z"/>
+                                </svg>
+                                ${highlightedAuthor}
+                            </div>
+                            <div class="complexity-badge complexity-${post.complexity}">
+                                ${post.complexity}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="post-excerpt">
+                        <p>${highlightedExcerpt}</p>
+                        <button class="btn" onclick="event.stopPropagation(); togglePost(${originalIndex})">
+                            View Query
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M8.59,16.58L13.17,12L8.59,7.41L10,6L16,12L10,18L8.59,16.58Z"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="post-content" id="content-${originalIndex}">
+                        <div id="markdown-${originalIndex}"></div>
+                        <button class="btn btn-secondary" onclick="event.stopPropagation(); togglePost(${originalIndex})">
+                            Hide Query
+                        </button>
+                    </div>
+                `;
+                
+                container.appendChild(article);
+            });
+        }
+
+        function togglePost(index) {
+            const contentDiv = document.getElementById(`content-${index}`);
+            const markdownDiv = document.getElementById(`markdown-${index}`);
+            
+            if (contentDiv.classList.contains('expanded')) {
+                contentDiv.classList.remove('expanded');
+            } else {
+                let markdownContent = marked.parse(blogPosts[index].content);
+                
+                if (currentSearchTerm) {
+                    markdownContent = highlightText(markdownContent, currentSearchTerm);
+                }
+                
+                markdownDiv.innerHTML = markdownContent;
+                contentDiv.classList.add('expanded');
+                
+                setTimeout(() => {
+                    contentDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }, 100);
+            }
+        }
+
+        function formatDate(dateString) {
+            return new Date(dateString).toLocaleDateString('en-US', { 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric' 
+            });
+        }
+
+        function filterByCategory(category) {
+            currentSearchTerm = '';
+            document.getElementById('searchInput').value = '';
+            document.getElementById('searchClear').style.display = 'none';
+            hideSearchResults();
+            
+            filteredPosts = blogPosts.filter(post => 
+                post.categories.includes(category)
+            );
+            
+            renderPosts();
+        }
+
+        function populateRecentPosts() {
+            const list = document.getElementById('recentList');
+            list.innerHTML = '';
+            
+            blogPosts.slice(0, 5).forEach((post, index) => {
+                const item = document.createElement('li');
+                item.className = 'recent-item';
+                item.textContent = post.title;
+                item.onclick = () => {
+                    togglePost(index);
+                    document.querySelector('.post-card')?.scrollIntoView({ behavior: 'smooth' });
+                };
+                list.appendChild(item);
+            });
+        }
+
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function setupEventListeners() {
+            document.querySelectorAll('.tag').forEach(tag => {
+                tag.addEventListener('click', function() {
+                    const category = this.getAttribute('data-category');
+                    filterByCategory(category);
+                });
+            });
+        }
+
+        // Initialize app
+        document.addEventListener('DOMContentLoaded', async function() {
+            const container = document.getElementById('postsContainer');
+            container.innerHTML = `
+                <div class="loading-state">
+                    <h3>Loading SuiteQL Hub</h3>
+                    <p>Preparing your query library...</p>
+                </div>
+            `;
+            
+            try {
+                await loadPosts();
+                initializeSearch();
+                populateRecentPosts();
+                renderPosts();
+                setupEventListeners();
+            } catch (error) {
+                container.innerHTML = `
+                    <div class="loading-state">
+                        <h3>Unable to load queries</h3>
+                        <p>Please check the posts directory</p>
+                    </div>
+                `;
+            }
+        });
+    </script>
+</body>
+</html>
